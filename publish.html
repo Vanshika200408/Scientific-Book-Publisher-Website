@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axiom Scientific Press | Publish With Us</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Axiom<span>Press</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalog.html">Book Catalog</a></li>
+                <li><a href="journals.html">Journals</a></li>
+                <li><a href="publish.html" class="active">Publish With Us</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2 class="section-title">Submit a Book Proposal or Manuscript</h2>
+        <p style="margin-bottom: 20px; color: var(--text-muted);">Authors and faculty members can submit textbook proposals or research papers for editorial review.</p>
+
+        <div class="form-box">
+            <form id="manuscriptForm" onsubmit="submitManuscript(event)">
+                <div class="form-group">
+                    <label for="authorName">Corresponding Author Name *</label>
+                    <input type="text" id="authorName" placeholder="e.g., Dr. Anil Sharma" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="authorEmail">Institutional Email *</label>
+                    <input type="email" id="authorEmail" placeholder="e.g., name@university.edu.in" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subjectArea">Subject Domain *</label>
+                    <select id="subjectArea" required>
+                        <option value="">-- Select Department --</option>
+                        <option value="Computer Science & IT">Computer Science & IT</option>
+                        <option value="Cloud Computing & Networking">Cloud Computing & Networking</option>
+                        <option value="Engineering Physics">Engineering Physics</option>
+                        <option value="Applied Mathematics">Applied Mathematics</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookTitle">Proposed Title *</label>
+                    <input type="text" id="bookTitle" placeholder="Enter manuscript or textbook title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="abstract">Brief Abstract / Table of Contents Summary *</label>
+                    <textarea id="abstract" rows="4" placeholder="Write a short summary (minimum 20 characters)..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn">Submit Proposal</button>
+            </form>
+
+            <div id="formMessage" class="status-msg"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Axiom Scientific Press | Academic Publishing Division. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
