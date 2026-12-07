@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aetherium Press — Scientific Book Publisher</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --text: #18222f;
+      --muted: #556578;
+      --accent: #0f4c81;
+      --accent-dark: #093357;
+      --border: #dce3ec;
+      --tag-bg: #e4eff8;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-dark);
+    }
+
+    .btn-light {
+      background-color: var(--surface);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .hero {
+      padding: 40px 20px 24px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    .section {
+      padding: 24px 20px;
+    }
+
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section h2 {
+      font-size: 22px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      background-color: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .search-input {
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .book-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tag {
+      display: inline-block;
+      background-color: var(--tag-bg);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 9px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .book-card h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .author {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      font-size: 14px;
+    }
+
+    .price {
+      font-weight: bold;
+    }
+
+    .small-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .small-btn:hover {
+      text-decoration: underline;
+    }
+
+    .proposal-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .proposal-box.open {
+      display: block;
+    }
+
+    .form-row {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    input, select {
+      width: 100%;
+      max-width: 420px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    #message {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #166534;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 28px 20px 36px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-row">
+      <a href="#" class="logo">Aetherium Press</a>
+      <nav>
+        <a href="#books">Books</a>
+        <a href="#proposalSection">Submit Proposal</a>
+      </nav>
+      <button class="btn" onclick="toggleProposalForm()">Submit Manuscript</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Scientific Textbooks &amp; Research Monographs</h1>
+      <p>
+        Peer-reviewed books in physics, biology, and computer science for university students,
+        educators, and researchers.
+      </p>
+      <button class="btn" onclick="toggleProposalForm()">Propose a Book</button>
+    </section>
+
+    <section id="books" class="section">
+      <div class="section-top">
+        <h2>Catalog</h2>
+        <div class="controls">
+          <button class="filter-btn active" onclick="filterBooks('all', this)">All</button>
+          <button class="filter-btn" onclick="filterBooks('physics', this)">Physics</button>
+          <button class="filter-btn" onclick="filterBooks('biology', this)">Biology</button>
+          <button class="filter-btn" onclick="filterBooks('computing', this)">Computing</button>
+          <input
+            type="text"
+            id="searchBox"
+            class="search-input"
+            placeholder="Search title or author..."
+            onkeyup="searchBooks()"
+          />
+        </div>
+      </div>
+
+      <div class="book-grid" id="bookGrid">
+        <div class="book-card" data-category="physics">
+          <div>
+            <span class="tag">Physics</span>
+            <h3>Foundations of Quantum Optics</h3>
+            <p class="author">By Dr. H. Takahashi</p>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$65</span>
+            <button class="small-btn" onclick="showSummary('Foundations of Quantum Optics', 'Covers photon states, lasers, and quantum sensing.')">Summary</button>
+          </div>
+        </div>
+
+        <div class="book-card" data-category="biology">
+          <div>
+            <span class="tag">Biology</span>
+            <h3>Single-Cell Transcriptomics</h3>
+            <p class="author">By A. Okafor &amp; S. Chen</p>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$54</span>
+            <button class="small-btn" onclick="showSummary('Single-Cell Transcriptomics', 'Practical guide to gene expression analysis at single-cell resolution.')">Summary</button>
+          </div>
+        </div>
+
+        <div class="book-card" data-category="computing">
+          <div>
+            <span class="tag">Computing</span>
+            <h3>Numerical Methods in Science</h3>
+            <p class="author">By D. Kowalski</p>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$60</span>
+            <button class="small-btn" onclick="showSummary('Numerical Methods in Science', 'Algorithms for solving equations, interpolation, and simulations.')">Summary</button>
+          </div>
+        </div>
+
+        <div class="book-card" data-category="biology">
+          <div>
+            <span class="tag">Biology</span>
+            <h3>Systems Ecology &amp; Networks</h3>
+            <p class="author">By L. Fernandez &amp; K. Patel</p>
+          </div>
+          <div class="card-bottom">
+            <span class="price">$49</span>
+            <button class="small-btn" onclick="showSummary('Systems Ecology & Networks', 'Explores food webs, nutrient cycles, and ecosystem stability.')">Summary</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proposalSection" class="section">
+      <div class="proposal-box" id="proposalBox">
+        <h2>Submit a Book Proposal</h2>
+        <form onsubmit="submitProposal(event)">
+          <div class="form-row">
+            <label for="authorInput">Author Name</label>
+            <input type="text" id="authorInput" required placeholder="Dr. Clara Vance" />
+          </div>
+          <div class="form-row">
+            <label for="titleInput">Book Title</label>
+            <input type="text" id="titleInput" required placeholder="Introduction to Graph Algorithms" />
+          </div>
+          <div class="form-row">
+            <label for="fieldInput">Subject Area</label>
+            <select id="fieldInput">
+              <option value="Physics">Physics</option>
+              <option value="Biology">Biology</option>
+              <option value="Computing">Computing</option>
+            </select>
+          </div>
+          <button type="submit" class="btn">Send Proposal</button>
+          <button type="button" class="btn btn-light" onclick="toggleProposalForm()">Close</button>
+          <p id="message"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Aetherium Press &bull; Web Development Class Project
+  </footer>
+
+  <script>
+    // Show or hide the proposal form
+    function toggleProposalForm() {
+      var box = document.getElementById("proposalBox");
+      if (box.className.indexOf("open") === -1) {
+        box.className = "proposal-box open";
+        box.scrollIntoView({ behavior: "smooth" });
+      } else {
+        box.className = "proposal-box";
+      }
+    }
+
+    // Filter book cards by subject category
+    function filterBooks(category, clickedButton) {
+      var cards = document.getElementsByClassName("book-card");
+      var buttons = document.getElementsByClassName("filter-btn");
+
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].className = "filter-btn";
+      }
+      clickedButton.className = "filter-btn active";
+
+      for (var j = 0; j < cards.length; j++) {
+        var cardCategory = cards[j].getAttribute("data-category");
+        if (category === "all" || cardCategory === category) {
+          cards[j].style.display = "flex";
+        } else {
+          cards[j].style.display = "none";
+        }
+      }
+    }
+
+    // Filter book cards using the search input
+    function searchBooks() {
+      var input = document.getElementById("searchBox").value.toLowerCase();
+      var cards = document.getElementsByClassName("book-card");
+
+      for (var i = 0; i < cards.length; i++) {
+        var text = cards[i].innerText.toLowerCase();
+        if (text.indexOf(input) !== -1) {
+          cards[i].style.display = "flex";
+        } else {
+          cards[i].style.display = "none";
+        }
+      }
+    }
+
+    // Display a book summary when clicking "Summary"
+    function showSummary(title, summaryText) {
+      alert(title + "\n\n" + summaryText);
+    }
+
+    // Handle proposal form submission
+    function submitProposal(event) {
+      event.preventDefault();
+      var author = document.getElementById("authorInput").value;
+      var title = document.getElementById("titleInput").value;
+      var field = document.getElementById("fieldInput").value;
+      var msg = document.getElementById("message");
+
+      msg.innerText = "Proposal submitted: \"" + title + "\" by " + author + " (" + field + ").";
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
