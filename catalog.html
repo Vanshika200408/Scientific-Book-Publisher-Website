@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axiom Scientific Press | Catalog</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Axiom<span>Press</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalog.html" class="active">Book Catalog</a></li>
+                <li><a href="journals.html">Journals</a></li>
+                <li><a href="publish.html">Publish With Us</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2 class="section-title">Textbook & Monograph Catalog</h2>
+        <p style="margin-bottom: 15px; color: var(--text-muted);">Filter publications by department:</p>
+
+        <!-- Category Filter Buttons -->
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterBooks('all', this)">All Subjects</button>
+            <button class="filter-btn" onclick="filterBooks('cs', this)">Computer Science</button>
+            <button class="filter-btn" onclick="filterBooks('cloud', this)">Cloud & Networks</button>
+            <button class="filter-btn" onclick="filterBooks('science', this)">Physics & Math</button>
+        </div>
+
+        <div class="grid-3" id="bookList">
+            <div class="card book-item" data-category="cloud">
+                <div>
+                    <div class="book-cover navy">
+                        <small>ISBN: 978-93-5412-01</small>
+                        <strong>Principles of Cloud Computing</strong>
+                    </div>
+                    <span class="tag">Cloud & Networks</span>
+                    <h3>Principles of Cloud Computing</h3>
+                    <p class="author">Dr. R. K. Sharma</p>
+                    <p>Explores IaaS, PaaS, SaaS, Docker containers, and cloud security fundamentals.</p>
+                </div>
+                <div class="price-row">
+                    <strong>₹650</strong>
+                    <button class="btn" onclick="requestSample('Principles of Cloud Computing')">Sample PDF</button>
+                </div>
+            </div>
+
+            <div class="card book-item" data-category="cs">
+                <div>
+                    <div class="book-cover teal">
+                        <small>ISBN: 978-93-5412-08</small>
+                        <strong>Data Structures in C++</strong>
+                    </div>
+                    <span class="tag">Computer Science</span>
+                    <h3>Data Structures in Modern C++</h3>
+                    <p class="author">Prof. Meera Nair</p>
+                    <p>Covers pointers, linked lists, sorting complexity, and dynamic programming.</p>
+                </div>
+                <div class="price-row">
+                    <strong>₹580</strong>
+                    <button class="btn" onclick="requestSample('Data Structures in Modern C++')">Sample PDF</button>
+                </div>
+            </div>
+
+            <div class="card book-item" data-category="cs">
+                <div>
+                    <div class="book-cover olive">
+                        <small>ISBN: 978-93-5412-14</small>
+                        <strong>Web Technologies & Architecture</strong>
+                    </div>
+                    <span class="tag">Computer Science</span>
+                    <h3>Web Technologies & Architecture</h3>
+                    <p class="author">K. Subramanian</p>
+                    <p>HTML5, CSS layouts, HTTP protocols, REST APIs, and client-server deployment.</p>
+                </div>
+                <div class="price-row">
+                    <strong>₹490</strong>
+                    <button class="btn" onclick="requestSample('Web Technologies & Architecture')">Sample PDF</button>
+                </div>
+            </div>
+
+            <div class="card book-item" data-category="science">
+                <div>
+                    <div class="book-cover rust">
+                        <small>ISBN: 978-93-5412-22</small>
+                        <strong>Engineering Physics</strong>
+                    </div>
+                    <span class="tag">Physics & Math</span>
+                    <h3>Engineering Physics</h3>
+                    <p class="author">Dr. S. Bhattacharya</p>
+                    <p>Lasers, optical fibers, Schrödinger wave equation, and solid-state devices.</p>
+                </div>
+                <div class="price-row">
+                    <strong>₹520</strong>
+                    <button class="btn" onclick="requestSample('Engineering Physics')">Sample PDF</button>
+                </div>
+            </div>
+
+            <div class="card book-item" data-category="science">
+                <div>
+                    <div class="book-cover navy">
+                        <small>ISBN: 978-93-5412-30</small>
+                        <strong>Discrete Mathematics & Logic</strong>
+                    </div>
+                    <span class="tag">Physics & Math</span>
+                    <h3>Discrete Mathematics & Logic</h3>
+                    <p class="author">Dr. V. K. Gupta</p>
+                    <p>Set theory, propositional logic, combinatorics, and graph theory for CSIT.</p>
+                </div>
+                <div class="price-row">
+                    <strong>₹540</strong>
+                    <button class="btn" onclick="requestSample('Discrete Mathematics & Logic')">Sample PDF</button>
+                </div>
+            </div>
+
+            <div class="card book-item" data-category="cloud">
+                <div>
+                    <div class="book-cover teal">
+                        <small>ISBN: 978-93-5412-39</small>
+                        <strong>Distributed Systems & Storage</strong>
+                    </div>
+                    <span class="tag">Cloud & Networks</span>
+                    <h3>Distributed Systems & Storage</h3>
+                    <p class="author">Ananya Deshmukh</p>
+                    <p>Consensus algorithms, fault tolerance, load balancing, and cloud databases.</p>
+                </div>
+                <div class="price-row">
+                    <strong>₹710</strong>
+                    <button class="btn" onclick="requestSample('Distributed Systems & Storage')">Sample PDF</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Axiom Scientific Press | Academic Publishing Division. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
